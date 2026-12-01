@@ -164,7 +164,7 @@ public class Murdoku {
             x = sc.nextInt();
             System.out.println("elige posicion y");
             y = sc.nextInt();
-            if (x < tablero.length && x >= 0 && y < tablero.length && y >= 0) {
+             if (x < tablero.length && x >= 0 && y < tablero.length && y >= 0) {
                 if (colocados[nombre] == false && esTransitable == false) {
                     if (tablero[x][y] != 'x') {
                         if (nombre == 0) {
@@ -173,7 +173,7 @@ public class Murdoku {
                                 colocados[nombre] = true;
                             } else {
                                 System.out.println(
-                                        "Avery solo se puede colocar en una alfombrilla , en estas casillas (=)");
+                                   "Avery solo se puede colocar en una alfombrilla , en estas casillas (=)");
                             }
 
                         }
@@ -184,15 +184,13 @@ public class Murdoku {
                                     colocados[nombre] = true;
                                 } else {
                                     System.out.println(
-                                            "Bruno solo se puede colocar en la zona cebador casilla de zona (2)");
+                                      "Bruno solo se puede colocar en la zona cebador casilla de zona (2)");
                                 }
                             } else {
                                 System.out.println("Bruno solo se puede colocar en una silla , en estas casillas (S)");
                             }
-
                         }
-
-                        if (nombre == 2) {
+                         if (nombre == 2) {
 
                             if (zonas[x][y] == 1) {
                                 tablero[x][y] = 'c';
@@ -203,9 +201,9 @@ public class Murdoku {
                             }
 
                         }
-
+                        
                     } else {
-                        System.out.println("Estas colocando un personaje en una x");
+                        System.out.println("Estas colocando un personaje ne una x");
                     }
                 } else {
                     System.out.println("El personaje ya esta colocado o sitio no transitable  ");

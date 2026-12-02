@@ -18,6 +18,7 @@ public class Murdoku {
     static final int FLORES = 4;
     static final int PIEDRA = 5;
     static final int MESA = 6;
+    static final int OCUPADO =7;
 
     static Scanner teclado = new Scanner(System.in);
     static Scanner sc = new Scanner(System.in);
@@ -27,42 +28,42 @@ public class Murdoku {
 
     // Elementos fijos del escenario
     static int[][] elementos = {
-        {0, 1, 1, 0, 4, 0, 4},
-        {3, 2, 2, 0, 0, 0, 4},
-        {0, 0, 0, 0, 0, 0, 0},
-        {0, 0, 0, 5, 0, 0, 3},
-        {1, 0, 0, 0, 0, 0, 1},
-        {0, 0, 0, 0, 0, 0, 1},
-        {2, 2, 1, 0, 1, 6, 0}
+            { 0, 1, 1, 0, 4, 0, 4 },
+            { 3, 2, 2, 0, 0, 0, 4 },
+            { 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 5, 0, 0, 3 },
+            { 1, 0, 0, 0, 0, 0, 1 },
+            { 0, 0, 0, 0, 0, 0, 1 },
+            { 2, 2, 1, 0, 1, 6, 0 }
     };
 
     // Zona a la que pertenece cada casilla
     static int[][] zonas = {
-        {1, 1, 1, 1, 2, 2, 2},
-        {1, 1, 1, 1, 2, 2, 2},
-        {1, 1, 3, 3, 2, 2, 2},
-        {1, 1, 3, 3, 3, 2, 2},
-        {1, 1, 3, 3, 4, 4, 4},
-        {1, 1, 1, 3, 4, 4, 4},
-        {1, 1, 1, 1, 4, 4, 4}
+            { 1, 1, 1, 1, 2, 2, 2 },
+            { 1, 1, 1, 1, 2, 2, 2 },
+            { 1, 1, 3, 3, 2, 2, 2 },
+            { 1, 1, 3, 3, 3, 2, 2 },
+            { 1, 1, 3, 3, 4, 4, 4 },
+            { 1, 1, 1, 3, 4, 4, 4 },
+            { 1, 1, 1, 1, 4, 4, 4 }
     };
 
     // Datos de los personajes
     static String[] nombres = {
-        "Avery", "Bruno", "Christian",
-        "Daphne", "Ethan", "Fabian", "Vicky"
+            "Avery", "Bruno", "Christian",
+            "Daphne", "Ethan", "Fabian", "Vicky"
     };
 
     static char[] letras = {
-        'A', 'B', 'C', 'D', 'E', 'F', 'V'
+            'A', 'B', 'C', 'D', 'E', 'F', 'V'
     };
 
     // Indica qué personajes ya están colocados
     static boolean[] colocados = new boolean[7];
 
-
     public static void main(String[] args) {
-
+        colocar(tablero, letras, colocados, false, zonas);
+        mostrartablero(elementos, tablero);
     }
 
     // Devuelve el símbolo correspondiente a un elemento
@@ -88,6 +89,9 @@ public class Murdoku {
             case MESA:
                 return 'M';
 
+            case OCUPADO:
+                return 'x';
+
             default:
                 return '.';
 
@@ -101,18 +105,19 @@ public class Murdoku {
         int elemento = elementos[fila][columna];
 
         return elemento == VACIO
-            || elemento == SILLA
-            || elemento == ALFOMBRA;
+                || elemento == SILLA
+                || elemento == ALFOMBRA;
 
     }
+
     public static void mostrartablero(int[][] elementos, char[][] tablero) {
         for (int i = 0; i < colocados.length; i++) {
             for (int j = 0; j < colocados.length; j++) {
                 if (tablero[i][j] != 'x') {
-                    if (elementos[i][j] == 1 && tablero[i][j] != 'b' && tablero[i][j] != 'c' ) {
+                    if (elementos[i][j] == 1 && tablero[i][j] != 'b' && tablero[i][j] != 'c' && tablero[i][j] != 'e') {
                         tablero[i][j] = simboloElemento(1);
                     }
-                    if (elementos[i][j] == 2 && tablero[i][j] != 'a' && tablero[i][j] != 'c' ) {
+                    if (elementos[i][j] == 2 && tablero[i][j] != 'a' && tablero[i][j] != 'c') {
                         tablero[i][j] = simboloElemento(2);
                     }
                     if (elementos[i][j] == 3) {
@@ -127,7 +132,7 @@ public class Murdoku {
                     if (elementos[i][j] == 6) {
                         tablero[i][j] = simboloElemento(6);
                     }
-                    if (elementos[i][j] == 0 && tablero[i][j] != 'c') {
+                    if (elementos[i][j] == 0 && tablero[i][j] != 'c' && tablero[i][j] != 'd') {
                         tablero[i][j] = simboloElemento(9);
                     }
                 }
@@ -152,6 +157,7 @@ public class Murdoku {
         int x = 0;
         int y = 0;
         do {
+            mostrartablero(elementos, tablero);
             System.out.println("ELIGE NOMBRE  0 AVERY,1");
             nombre = sc.nextInt();
             System.out.println("elige posicion x");
@@ -198,6 +204,31 @@ public class Murdoku {
 
                         }
 
+                        if (nombre == 4) {
+
+                            if (elementos[x][y] == 1) {
+                                tablero[x][y] = 'e';
+                                colocados[nombre] = true;
+                            } else {
+                                System.out.println("Ethan solo se puede poner en una silla ");
+
+                            }
+
+                        }
+
+                        if (nombre == 5) {
+
+                            if (zonas[x][y] == 3) {
+                                if (tablero[x][y] == 'e' && tablero[x][y]<y)
+                                tablero[x][y] = 'f';
+                                colocados[nombre] = true;
+                            } else {
+                                System.out.println("Fabian solo se puede poner en el estanque ");
+
+                            }
+
+                        }
+
                     } else {
                         System.out.println("Estas colocando un personaje en una x");
                     }
@@ -208,7 +239,7 @@ public class Murdoku {
             } else {
                 System.out.println("No se puede colocar aqui el personaje por que te has salido del tablero ");
             }
-        } while (colocados[nombre] = false);
+        } while (colocados[nombre] != true);
         colocarX(tablero, x, y);
     }
 

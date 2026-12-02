@@ -20,6 +20,7 @@ public class Murdoku {
     static final int MESA = 6;
 
     static Scanner teclado = new Scanner(System.in);
+    static Scanner sc = new Scanner(System.in);
 
     // Tablero donde se colocan los personajes
     static char[][] tablero = new char[TAM][TAM];
@@ -104,5 +105,127 @@ public class Murdoku {
             || elemento == ALFOMBRA;
 
     }
+    public static void mostrartablero(int[][] elementos, char[][] tablero) {
+        for (int i = 0; i < colocados.length; i++) {
+            for (int j = 0; j < colocados.length; j++) {
+                if (tablero[i][j] != 'x') {
+                    if (elementos[i][j] == 1 && tablero[i][j] != 'b' && tablero[i][j] != 'c' ) {
+                        tablero[i][j] = simboloElemento(1);
+                    }
+                    if (elementos[i][j] == 2 && tablero[i][j] != 'a' && tablero[i][j] != 'c' ) {
+                        tablero[i][j] = simboloElemento(2);
+                    }
+                    if (elementos[i][j] == 3) {
+                        tablero[i][j] = simboloElemento(3);
+                    }
+                    if (elementos[i][j] == 4) {
+                        tablero[i][j] = simboloElemento(4);
+                    }
+                    if (elementos[i][j] == 5) {
+                        tablero[i][j] = simboloElemento(5);
+                    }
+                    if (elementos[i][j] == 6) {
+                        tablero[i][j] = simboloElemento(6);
+                    }
+                    if (elementos[i][j] == 0 && tablero[i][j] != 'c') {
+                        tablero[i][j] = simboloElemento(9);
+                    }
+                }
 
+            }
+
+        }
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero.length; j++) {
+                System.out.print((tablero[i][j]) + " ");
+            }
+            System.out.println();
+        }
+        ;
+
+    }
+
+    public static void colocar(char[][] tablero, char[] letras, boolean[] colocados, boolean esTransitable,
+            int[][] zonas) {
+        int nombre = 0;
+
+        int x = 0;
+        int y = 0;
+        do {
+            System.out.println("ELIGE NOMBRE  0 AVERY,1");
+            nombre = sc.nextInt();
+            System.out.println("elige posicion x");
+            x = sc.nextInt();
+            System.out.println("elige posicion y");
+            y = sc.nextInt();
+            if (x < tablero.length && x >= 0 && y < tablero.length && y >= 0) {
+                if (colocados[nombre] == false && esTransitable == false) {
+                    if (tablero[x][y] != 'x') {
+                        if (nombre == 0) {
+                            if (tablero[x][y] == '=') {
+                                tablero[x][y] = 'a';
+                                colocados[nombre] = true;
+                            } else {
+                                System.out.println(
+                                        "Avery solo se puede colocar en una alfombrilla , en estas casillas (=)");
+                            }
+
+                        }
+                        if (nombre == 1) {
+                            if (tablero[x][y] == 'S') {
+                                if (zonas[x][y] == 4) {
+                                    tablero[x][y] = 'b';
+                                    colocados[nombre] = true;
+                                } else {
+                                    System.out.println(
+                                            "Bruno solo se puede colocar en la zona cebador casilla de zona (2)");
+                                }
+                            } else {
+                                System.out.println("Bruno solo se puede colocar en una silla , en estas casillas (S)");
+                            }
+
+                        }
+
+                        if (nombre == 2) {
+
+                            if (zonas[x][y] == 1) {
+                                tablero[x][y] = 'c';
+                                colocados[nombre] = true;
+                            } else {
+                                System.out.println("Christian solo se puede poner en zona picnic (1) ");
+
+                            }
+
+                        }
+
+                    } else {
+                        System.out.println("Estas colocando un personaje en una x");
+                    }
+                } else {
+                    System.out.println("El personaje ya esta colocado o sitio no transitable  ");
+                }
+
+            } else {
+                System.out.println("No se puede colocar aqui el personaje por que te has salido del tablero ");
+            }
+        } while (colocados[nombre] = false);
+        colocarX(tablero, x, y);
+    }
+
+    public static void colocarX(char[][] Tablero, int x, int y) {
+
+        for (int i = 0; i < Tablero.length; i++) {
+            if (tablero[x][i] != tablero[x][y]) {
+                tablero[x][i] = simboloElemento(7);
+            }
+
+        }
+        for (int i = 0; i < Tablero.length; i++) {
+            if (tablero[i][y] != tablero[x][y]) {
+                tablero[i][y] = simboloElemento(7);
+            }
+
+        }
+
+    }
 }

@@ -63,7 +63,6 @@ public class Murdoku {
     private static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        mostrartablero(elementos, tablero);
         colocar(tablero, letras, colocados, false, zonas);
         mostrartablero(elementos, tablero);
     }
@@ -115,10 +114,10 @@ public class Murdoku {
         for (int i = 0; i < colocados.length; i++) {
             for (int j = 0; j < colocados.length; j++) {
                 if (tablero[i][j] != 'x') {
-                    if (elementos[i][j] == 1 && tablero[i][j] != 'b' && tablero[i][j] != 'c' ) {
+                    if (elementos[i][j] == 1 && tablero[i][j] != 'b' && tablero[i][j] != 'c') {
                         tablero[i][j] = simboloElemento(1);
                     }
-                    if (elementos[i][j] == 2 && tablero[i][j] != 'a' && tablero[i][j] != 'c' ) {
+                    if (elementos[i][j] == 2 && tablero[i][j] != 'a' && tablero[i][j] != 'c') {
                         tablero[i][j] = simboloElemento(2);
                     }
                     if (elementos[i][j] == 3) {
@@ -133,7 +132,7 @@ public class Murdoku {
                     if (elementos[i][j] == 6) {
                         tablero[i][j] = simboloElemento(6);
                     }
-                    if (elementos[i][j] == 0 && tablero[i][j] != 'c') {
+                    if (elementos[i][j] == 0 && tablero[i][j] != 'c' && tablero[i][j] != 'd') {
                         tablero[i][j] = simboloElemento(9);
                     }
                 }
@@ -151,13 +150,117 @@ public class Murdoku {
 
     }
 
+    public static boolean flores(int x, int y, int[][] elementos) {
+        int zonaflor[][] = new int[40][40];
+        for (int i = 0; i < zonaflor.length; i++) {
+            for (int j = 0; j < zonaflor.length; j++) {
+                zonaflor[i][j] = 0;
+            }
+        }
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero.length; j++) {
+                if (elementos[i][j] == 4) {
+                    if (i != 0) {
+                        if (j != 0) {
+                            zonaflor[i - 1][j - 1] = 1;
+                        }
+                        zonaflor[i - 1][j] = 1;
+                        if (j != 0) {
+                            zonaflor[i - 1][j + 1] = 1;
+                        }
+
+                    }
+                    if (j != 6) {
+                        zonaflor[i][j + 1] = 1;
+                    }
+                    if (j != 0) {
+                        zonaflor[i][j - 1] = 1;
+                        if (i != 6) {
+                            zonaflor[i + 1][j - 1] = 1;
+
+                        }
+                    }
+                    if (i != 6) {
+                        zonaflor[i + 1][j] = 1;
+                        if (j != 6) {
+                            zonaflor[i + 1][j + 1] = 1;
+                        }
+
+                    }
+
+                }
+
+            }
+        }
+
+        if (zonaflor[x][y] == 1) {
+            return true;
+
+        } else {
+            return false;
+        }
+
+    }
+
+    public static boolean arboles(int x, int y, int[][] elementos) {
+
+        int zonarbol[][] = new int[40][40];
+        for (int i = 0; i < zonarbol.length; i++) {
+            for (int j = 0; j < zonarbol.length; j++) {
+                zonarbol[i][j] = 0;
+            }
+        }
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero.length; j++) {
+                if (elementos[i][j] == 3) {
+                    if (i != 0) {
+                        if (j != 0) {
+                            zonarbol[i - 1][j - 1] = 1;
+                        }
+                        zonarbol[i - 1][j] = 1;
+                        if (j != 0) {
+                            zonarbol[i - 1][j + 1] = 1;
+                        }
+
+                    }
+                    if (j != 6) {
+                        zonarbol[i][j + 1] = 1;
+                    }
+                    if (j != 0) {
+                        zonarbol[i][j - 1] = 1;
+                        if (i != 6) {
+                            zonarbol[i + 1][j - 1] = 1;
+
+                        }
+                    }
+                    if (i != 6) {
+                        zonarbol[i + 1][j] = 1;
+                        if (j != 6) {
+                            zonarbol[i + 1][j + 1] = 1;
+                        }
+
+                    }
+                }
+            }
+        }
+
+        if (zonarbol[x][y] == 1) {
+            return true;
+
+        } else {
+            return false;
+        }
+
+    }
+
     public static void colocar(char[][] tablero, char[] letras, boolean[] colocados, boolean esTransitable,
-            int[][] zonas) {
+        int[][] zonas) {
         int nombre = 0;
 
         int x = 0;
         int y = 0;
         do {
+            mostrartablero(elementos, tablero);
             System.out.println("ELIGE NOMBRE  0 AVERY,1");
             nombre = sc.nextInt();
             System.out.println("elige posicion x");
@@ -173,7 +276,7 @@ public class Murdoku {
                                 colocados[nombre] = true;
                             } else {
                                 System.out.println(
-                                   "Avery solo se puede colocar en una alfombrilla , en estas casillas (=)");
+                                        "Avery solo se puede colocar en una alfombrilla , en estas casillas (=)");
                             }
 
                         }
@@ -184,13 +287,13 @@ public class Murdoku {
                                     colocados[nombre] = true;
                                 } else {
                                     System.out.println(
-                                      "Bruno solo se puede colocar en la zona cebador casilla de zona (2)");
+                                     "Bruno solo se puede colocar en la zona cebador casilla de zona (2)");
                                 }
                             } else {
                                 System.out.println("Bruno solo se puede colocar en una silla , en estas casillas (S)");
                             }
                         }
-                         if (nombre == 2) {
+                        if (nombre == 2) {
 
                             if (zonas[x][y] == 1) {
                                 tablero[x][y] = 'c';
@@ -201,7 +304,18 @@ public class Murdoku {
                             }
 
                         }
-                        
+                        if (nombre == 3) {
+                            if (flores(x, y, elementos) == true) {
+                                if (arboles(x, y, elementos) == true) {
+                                    tablero[x][y] = 'd';
+                                    colocados[nombre] = true;
+                                } else {
+                                    System.out.println("No esta colocado cerca de un arbol");
+                                }
+                            } else {
+                                System.out.println("No esta colocado cerca de una flor ");
+                            }
+                        }
                     } else {
                         System.out.println("Estas colocando un personaje ne una x");
                     }
@@ -212,7 +326,8 @@ public class Murdoku {
             } else {
                 System.out.println("No se puede colocar aqui el personaje por que te has salido del tablero ");
             }
-        } while (colocados[nombre] = false);
+        } while (colocados[nombre] != true);
+        
         colocarX(tablero, x, y);
     }
 

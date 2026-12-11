@@ -393,6 +393,9 @@ public class Murdoku {
                 }
 
                 break;
+                case 3 :
+                    System.out.println("Finalizando...");
+                    break;
 
         }
 

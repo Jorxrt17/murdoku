@@ -155,104 +155,134 @@ public class Murdoku {
     public static void colocar(char[][] tablero, char[] letras, boolean[] colocados, boolean esTransitable,
             int[][] zonas) {
         int nombre = 0;
+        int opcion = 0;
 
         int x = 0;
         int y = 0;
-        do {
-            mostrartablero(elementos, tablero);
-            personajerestantes(nombres, colocados, nombre);
-            nombre = sc.nextInt();
-            System.out.println("elige posicion x");
-            x = sc.nextInt();
-            System.out.println("elige posicion y");
-            y = sc.nextInt();
-            if (x < tablero.length && x >= 0 && y < tablero.length && y >= 0) {
-                if (colocados[nombre] == false && esTransitable == false) {
-                    if (tablero[x][y] != 'x') {
-                        if (nombre == 0) {
-                            if (tablero[x][y] == '=') {
-                                tablero[x][y] = 'a';
-                                colocados[nombre] = true;
-                            } else {
-                                System.out.println(
-                                        "Avery solo se puede colocar en una alfombrilla , en estas casillas (=)");
-                            }
+        System.out.println("1 Para colocar un personaje ");
+        System.out.println("2 Para descolocar un personaje ");
+        System.out.println("3 Finalizar");
+        opcion=sc.nextInt();
+        switch (opcion) {
+            case 1:
+                do {
+                    mostrartablero(elementos, tablero);
+                    personajerestantes(nombres, colocados, nombre);
+                    nombre = sc.nextInt();
+                    System.out.println("elige posicion x");
+                    x = sc.nextInt();
+                    System.out.println("elige posicion y");
+                    y = sc.nextInt();
+                    if (x < tablero.length && x >= 0 && y < tablero.length && y >= 0) {
+                        if (colocados[nombre] == false && esTransitable == false) {
+                            if (tablero[x][y] != 'x') {
+                                if (nombre == 0) {
+                                    if (tablero[x][y] == '=') {
+                                        tablero[x][y] = 'a';
+                                        colocados[nombre] = true;
+                                    } else {
+                                        System.out.println(
+                                                "Avery solo se puede colocar en una alfombrilla , en estas casillas (=)");
+                                    }
 
-                        }
-                        if (nombre == 1) {
-                            if (tablero[x][y] == 'S') {
-                                if (zonas[x][y] == 4) {
-                                    tablero[x][y] = 'b';
-                                    colocados[nombre] = true;
-                                } else {
-                                    System.out.println(
-                                            "Bruno solo se puede colocar en la zona cenador casilla de zona (2)");
                                 }
-                            } else {
-                                System.out.println("Bruno solo se puede colocar en una silla , en estas casillas (S)");
-                            }
+                                if (nombre == 1) {
+                                    if (tablero[x][y] == 'S') {
+                                        if (zonas[x][y] == 4) {
+                                            tablero[x][y] = 'b';
+                                            colocados[nombre] = true;
+                                        } else {
+                                            System.out.println(
+                                                    "Bruno solo se puede colocar en la zona cebador casilla de zona (2)");
+                                        }
+                                    } else {
+                                        System.out.println(
+                                                "Bruno solo se puede colocar en una silla , en estas casillas (S)");
+                                    }
 
-                        }
-
-                        if (nombre == 2) {
-
-                            if (zonas[x][y] == 1) {
-                                tablero[x][y] = 'c';
-                                colocados[nombre] = true;
-                            } else {
-                                System.out.println("Christian solo se puede poner en zona picnic (1) ");
-
-                            }
-
-                        }
-
-                        if (nombre == 4) {
-
-                            if (elementos[x][y] == 1) {
-                                tablero[x][y] = 'e';
-                                colocados[nombre] = true;
-                            } else {
-                                System.out.println("Ethan solo se puede poner en una silla ");
-
-                            }
-
-                        }
-
-                        if (nombre == 5) {
-                            if (colocados[4] == true) {
-                                if (zonas[x][y] == 3) {
-                                    if (norte(tablero, x, y)){
-                                        tablero[x][y] = 'f';
-                                    colocados[nombre] = true;
                                 }
-                                } else {
-                                    System.out
-                                            .println("Fabian solo se puede poner en el estanque y al norte de Ethan ");
-                                }
-                            } else {
-                                System.out.println("Primero has de colocar a Ethan para poder colocar a Fabian");
-                            }
 
-                        }
-                        if (nombre == 6) {
-                            if (victimafinal(colocados)== true) {
-                                tablero[x][y]='v';
-                                colocados[nombre]= true;
-                            } else{System.out.println("Faltan personas por colocar");}
+                                if (nombre == 2) {
+
+                                    if (zonas[x][y] == 1) {
+                                        tablero[x][y] = 'c';
+                                        colocados[nombre] = true;
+                                    } else {
+                                        System.out.println("Christian solo se puede poner en zona picnic (1) ");
+
+                                    }
+
+                                }
+
+                                if (nombre == 4) {
+
+                                    if (elementos[x][y] == 1) {
+                                        tablero[x][y] = 'e';
+                                        colocados[nombre] = true;
+                                    } else {
+                                        System.out.println("Ethan solo se puede poner en una silla ");
+
+                                    }
+
+                                }
+
+                                if (nombre == 5) {
+                                    if (colocados[4] == true) {
+                                        if (zonas[x][y] == 3) {
+                                            if (norte(tablero, x, y)) {
+                                                tablero[x][y] = 'f';
+                                                colocados[nombre] = true;
+
+                                            }
+
+                                        } else {
+                                            System.out.println(
+                                                    "Fabian solo se puede poner en el estanque y al norte de Ethan ");
+                                        }
+                                    } else {
+                                        System.out
+                                                .println("Primero has de colocar a Ethan para poder colocar a Fabian");
+                                    }
+
+                                }
+                                if (nombre == 6) {
+                                    if (victimafinal(colocados) == true) {
+                                        tablero[x][y] = 'v';
+                                        colocados[nombre] = true;
+                                    } else {
+                                        System.out.println("Faltan personas por colocar");
+                                    }
+                                }
+
+                            } else {
+                                System.out.println("Estas colocando un personaje en una x");
+                            }
+                        } else {
+                            System.out.println("El personaje ya esta colocado o sitio no transitable  ");
                         }
 
                     } else {
-                        System.out.println("Estas colocando un personaje en una x");
+                        System.out.println("No se puede colocar aqui el personaje por que te has salido del tablero ");
                     }
+                } while (colocados[nombre] != true);    
+                colocarX(tablero, x, y);
+                 mostrartablero(elementos, tablero);
+
+                break;
+            case 2:
+                mostrartablero(elementos, tablero);
+                personajenorestantes(nombres, colocados, nombre);
+                int eliminar = 0;
+                eliminar=sc.nextInt();
+                if (colocados[eliminar] == true) {
+                    colocados[eliminar] = false;
                 } else {
-                    System.out.println("El personaje ya esta colocado o sitio no transitable  ");
+                    System.out.println("El personaje no esta colocado ");
                 }
 
-            } else {
-                System.out.println("No se puede colocar aqui el personaje por que te has salido del tablero ");
-            }
-        } while (colocados[nombre] != true);
-        colocarX(tablero, x, y);
+                break;
+        }
+
     }
 
     public static void colocarX(char[][] Tablero, int x, int y) {
@@ -271,6 +301,7 @@ public class Murdoku {
         }
 
     }
+    
 
     public static boolean norte(char tablero[][], int x, int y) {
         for (int i = 0; i < tablero.length; i++) {
@@ -297,12 +328,22 @@ public class Murdoku {
         }
         return false;
     }
-    public static void personajerestantes( String[] nombres,boolean [] colocados, int no){
+
+    public static void personajerestantes(String[] nombres, boolean[] colocados, int no) {
         for (int i = 0; i < colocados.length; i++) {
             if (colocados[i] == false) {
-                System.out.println(i+" numero del personaje :"+nombres[i]);
+                System.out.println(i + " numero del personaje :" + nombres[i]);
             }
         }
-    
+
     }
+    public static void personajenorestantes(String[] nombres, boolean[] colocados, int no) {
+        for (int i = 0; i < colocados.length; i++) {
+            if (colocados[i] == true ) {
+                System.out.println(i + " numero del personaje :" + nombres[i]);
+            }
+        }
+
+    }
+
 }

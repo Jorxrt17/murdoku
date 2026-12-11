@@ -186,7 +186,7 @@ public class Murdoku {
                                     colocados[nombre] = true;
                                 } else {
                                     System.out.println(
-                                            "Bruno solo se puede colocar en la zona cebador casilla de zona (2)");
+                                            "Bruno solo se puede colocar en la zona cenador casilla de zona (2)");
                                 }
                             } else {
                                 System.out.println("Bruno solo se puede colocar en una silla , en estas casillas (S)");
@@ -221,9 +221,10 @@ public class Murdoku {
                         if (nombre == 5) {
                             if (colocados[4] == true) {
                                 if (zonas[x][y] == 3) {
-                                    if (norte(tablero, x, y))
+                                    if (norte(tablero, x, y)){
                                         tablero[x][y] = 'f';
                                     colocados[nombre] = true;
+                                }
                                 } else {
                                     System.out
                                             .println("Fabian solo se puede poner en el estanque y al norte de Ethan ");
@@ -302,6 +303,6 @@ public class Murdoku {
                 System.out.println(i+" numero del personaje :"+nombres[i]);
             }
         }
-
+    
     }
 }

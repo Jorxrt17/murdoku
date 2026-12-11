@@ -60,11 +60,13 @@ public class Murdoku {
 
     // Indica qué personajes ya están colocados
     static boolean[] colocados = new boolean[7];
+    // he declador como global para finalizar el juego ya que no he encontrado otra manera dee hacerlo 
+    static boolean terminado = false;
 
     public static void main(String[] args) {
         do {
             colocar(tablero, letras, colocados, false, zonas);
-        } while (colocados[6] == false);
+        } while (terminado==false );
 
     }
 
@@ -421,8 +423,6 @@ public class Murdoku {
                 }
                 break;
             case 3:
-                
-                boolean terminado = false ;
                 int zonaVicky = -1;
                 for (int i = 0; i < tablero.length; i++) {
                     for (int j = 0; j < tablero.length; j++) {
@@ -448,7 +448,6 @@ public class Murdoku {
                     }
                 }
 
-                
                 if (personasEnZona == 2) {
                     String nombreAsesino = "";
                     for (int i = 0; i < letras.length; i++) {
@@ -460,19 +459,15 @@ public class Murdoku {
                     System.out.println(" Has resuelto el caso.");
                     System.out.println(
                             "Vicky estaba a solas con " + nombreAsesino + ". ¡El asesino es " + nombreAsesino + "!");
-                            terminado= true ;
 
                 } else {
                     System.out
                             .println("Solucion incorrecta: Vicky debe estar sola con el asesino en su zona (ahora hay "
                                     + (personasEnZona - 1) + " personas con ella).");
-                                    terminado=false;
 
                 }
+                terminado=true;
                 break;
-                case 3 :
-                    System.out.println("Finalizando...");
-                    break;
 
         }
 

@@ -218,7 +218,7 @@ public class Murdoku {
                             zonarbol[i - 1][j - 1] = 1;
                         }
                         zonarbol[i - 1][j] = 1;
-                        if (j != 0) {
+                        if (j != 6) {
                             zonarbol[i - 1][j + 1] = 1;
                         }
 
@@ -322,9 +322,9 @@ public class Murdoku {
                                         } else {
                                             System.out.println("No esta colocado cerca de un arbol");
                                         }
+                                    } else {
+                                        System.out.println("No esta colocado cerca de una flor ");
                                     }
-                                } else {
-                                    System.out.println("No esta colocado cerca de una flor ");
                                 }
 
                                 if (nombre == 4) {
@@ -384,14 +384,91 @@ public class Murdoku {
             case 2:
                 mostrartablero(elementos, tablero);
                 personajenorestantes(nombres, colocados, nombre);
-                int eliminar = 0;
-                eliminar = sc.nextInt();
-                if (colocados[eliminar] == true) {
+                int eliminar = sc.nextInt();
+
+                if (eliminar >= 0 && eliminar < colocados.length && colocados[eliminar] == true) {
                     colocados[eliminar] = false;
+                    char letraEliminar = Character.toLowerCase(letras[eliminar]);
+
+                    for (int i = 0; i < tablero.length; i++) {
+                        for (int j = 0; j < tablero.length; j++) {
+                            if (tablero[i][j] == letraEliminar) {
+                                tablero[i][j] = ' ';
+                            }
+                        }
+                    }
+                    for (int i = 0; i < tablero.length; i++) {
+                        for (int j = 0; j < tablero.length; j++) {
+                            if (tablero[i][j] == 'x') {
+                                tablero[i][j] = ' ';
+                            }
+                        }
+                    }
+
+                    for (int i = 0; i < tablero.length; i++) {
+                        for (int j = 0; j < tablero.length; j++) {
+                            if (tablero[i][j] == 'a' || tablero[i][j] == 'b' || tablero[i][j] == 'c' ||
+                                    tablero[i][j] == 'd' || tablero[i][j] == 'e' || tablero[i][j] == 'f' ||
+                                    tablero[i][j] == 'v') {
+                                colocarX(tablero, i, j);
+                            }
+                        }
+                    }
+
+                    mostrartablero(elementos, tablero);
                 } else {
                     System.out.println("El personaje no esta colocado ");
                 }
+                break;
+            case 3:
+                
+                boolean terminado = false ;
+                int zonaVicky = -1;
+                for (int i = 0; i < tablero.length; i++) {
+                    for (int j = 0; j < tablero.length; j++) {
+                        if (tablero[i][j] == 'v') {
+                            zonaVicky = zonas[i][j];
+                        }
+                    }
+                }
+                int personasEnZona = 0;
+                char letraAsesino = ' ';
 
+                for (int i = 0; i < tablero.length; i++) {
+                    for (int j = 0; j < tablero.length; j++) {
+                        char casilla = tablero[i][j];
+                        if (zonas[i][j] == zonaVicky &&
+                                (casilla == 'a' || casilla == 'b' || casilla == 'c' ||
+                                        casilla == 'd' || casilla == 'e' || casilla == 'f' || casilla == 'v')) {
+                            personasEnZona++;
+                            if (casilla != 'v') {
+                                letraAsesino = casilla;
+                            }
+                        }
+                    }
+                }
+
+                
+                if (personasEnZona == 2) {
+                    String nombreAsesino = "";
+                    for (int i = 0; i < letras.length; i++) {
+                        if (Character.toLowerCase(letras[i]) == letraAsesino) {
+                            nombreAsesino = nombres[i];
+                        }
+                    }
+                    mostrartablero(elementos, tablero);
+                    System.out.println(" Has resuelto el caso.");
+                    System.out.println(
+                            "Vicky estaba a solas con " + nombreAsesino + ". ¡El asesino es " + nombreAsesino + "!");
+                            terminado= true ;
+
+                } else {
+                    System.out
+                            .println("Solucion incorrecta: Vicky debe estar sola con el asesino en su zona (ahora hay "
+                                    + (personasEnZona - 1) + " personas con ella).");
+                                    terminado=false;
+
+                }
                 break;
 
         }

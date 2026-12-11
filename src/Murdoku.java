@@ -20,8 +20,6 @@ public class Murdoku {
     static final int PIEDRA = 5;
     static final int MESA = 6;
     static final int OCUPADO = 7;
- 
-
     static Scanner teclado = new Scanner(System.in);
     static Scanner sc = new Scanner(System.in);
 
@@ -30,24 +28,24 @@ public class Murdoku {
 
     // Elementos fijos del escenario
     static int[][] elementos = {
-                {  0, 1, 1, 0, 4, 0, 4  },
-                {  3, 2, 2, 0, 0, 0, 4  },
-                {  0, 0, 0, 0, 0, 0, 0  },
-                {  0, 0, 0, 5, 0, 0, 3  },
-                {  1, 0, 0, 0, 0, 0, 1  },
-                {  0, 0, 0, 0, 0, 0, 1  },
-                {  2, 2, 1, 0, 1, 6, 0  }
+            { 0, 1, 1, 0, 4, 0, 4 },
+            { 3, 2, 2, 0, 0, 0, 4 },
+            { 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 5, 0, 0, 3 },
+            { 1, 0, 0, 0, 0, 0, 1 },
+            { 0, 0, 0, 0, 0, 0, 1 },
+            { 2, 2, 1, 0, 1, 6, 0 }
     };
 
     // Zona a la que pertenece cada casilla
     static int[][] zonas = {
-                {  1, 1, 1, 1, 2, 2, 2  },
-                {  1, 1, 1, 1, 2, 2, 2  },
-                {  1, 1, 3, 3, 2, 2, 2  },
-                {  1, 1, 3, 3, 3, 2, 2  },
-                {  1, 1, 3, 3, 4, 4, 4  },
-                {  1, 1, 1, 3, 4, 4, 4  },
-                {  1, 1, 1, 1, 4, 4, 4  }
+            { 1, 1, 1, 1, 2, 2, 2 },
+            { 1, 1, 1, 1, 2, 2, 2 },
+            { 1, 1, 3, 3, 2, 2, 2 },
+            { 1, 1, 3, 3, 3, 2, 2 },
+            { 1, 1, 3, 3, 4, 4, 4 },
+            { 1, 1, 1, 3, 4, 4, 4 },
+            { 1, 1, 1, 1, 4, 4, 4 }
     };
 
     // Datos de los personajes
@@ -62,7 +60,6 @@ public class Murdoku {
 
     // Indica qué personajes ya están colocados
     static boolean[] colocados = new boolean[7];
-    private static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
         do {
@@ -150,7 +147,6 @@ public class Murdoku {
             }
             System.out.println();
         }
-        ;
 
     }
 
@@ -258,16 +254,16 @@ public class Murdoku {
     }
 
     public static void colocar(char[][] tablero, char[] letras, boolean[] colocados, boolean esTransitable,
-        int[][] zonas) {
+            int[][] zonas) {
         int nombre = 0;
 
         int x = 0;
         int y = 0;
-         int opcion = 0;
-             System.out.println("1 Para colocar un personaje ");
+        int opcion = 0;
+        System.out.println("1 Para colocar un personaje ");
         System.out.println("2 Para descolocar un personaje ");
         System.out.println("3 Finalizar");
-        opcion=sc.nextInt();
+        opcion = sc.nextInt();
         switch (opcion) {
             case 1:
                 do {
@@ -317,19 +313,19 @@ public class Murdoku {
 
                                     }
 
-
                                 }
-                                 if (nombre == 3) {
-                            if (flores(x, y, elementos) == true) {
-                                if (arboles(x, y, elementos) == true) {
-                                    tablero[x][y] = 'd';
-                                    colocados[nombre] = true;
+                                if (nombre == 3) {
+                                    if (flores(x, y, elementos) == true) {
+                                        if (arboles(x, y, elementos) == true) {
+                                            tablero[x][y] = 'd';
+                                            colocados[nombre] = true;
+                                        } else {
+                                            System.out.println("No esta colocado cerca de un arbol");
+                                        }
+                                    }
                                 } else {
-                                    System.out.println("No esta colocado cerca de un arbol");
+                                    System.out.println("No esta colocado cerca de una flor ");
                                 }
-                            } else {
-                                System.out.println("No esta colocado cerca de una flor ");
-                            }
 
                                 if (nombre == 4) {
 
@@ -381,16 +377,15 @@ public class Murdoku {
                     } else {
                         System.out.println("No se puede colocar aqui el personaje por que te has salido del tablero ");
                     }
-                } while (colocados[nombre] != true);    
+                } while (colocados[nombre] != true);
                 colocarX(tablero, x, y);
-                 mostrartablero(elementos, tablero);
-
+                mostrartablero(elementos, tablero);
                 break;
             case 2:
                 mostrartablero(elementos, tablero);
                 personajenorestantes(nombres, colocados, nombre);
                 int eliminar = 0;
-                eliminar=sc.nextInt();
+                eliminar = sc.nextInt();
                 if (colocados[eliminar] == true) {
                     colocados[eliminar] = false;
                 } else {
@@ -398,9 +393,11 @@ public class Murdoku {
                 }
 
                 break;
+
         }
 
     }
+
     public static void colocarX(char[][] Tablero, int x, int y) {
 
         for (int i = 0; i < Tablero.length; i++) {
@@ -417,7 +414,8 @@ public class Murdoku {
         }
 
     }
-     public static boolean norte(char tablero[][], int x, int y) {
+
+    public static boolean norte(char tablero[][], int x, int y) {
         for (int i = 0; i < tablero.length; i++) {
             for (int j = 0; j < tablero.length; j++) {
                 if (tablero[i][j] == 'e') {
@@ -451,14 +449,14 @@ public class Murdoku {
         }
 
     }
+
     public static void personajenorestantes(String[] nombres, boolean[] colocados, int no) {
         for (int i = 0; i < colocados.length; i++) {
-            if (colocados[i] == true ) {
+            if (colocados[i] == true) {
                 System.out.println(i + " numero del personaje :" + nombres[i]);
             }
         }
 
     }
-
 
 }
